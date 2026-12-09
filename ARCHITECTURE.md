@@ -316,7 +316,7 @@ npm run dev
 ### Environment Setup
 Required environment variables:
 - `OPENAI_API_KEY`: OpenAI API access
-- `GEMINI_API_KEY`: Google Gemini access (optional)
+- `OPENROUTER_API_KEY`: OpenRouter access (all LLM calls; optional `OPENROUTER_MODEL` override)
 
 ### Code Organization
 - `/game-server`: Backend application

@@ -1,4 +1,11 @@
-import { Type } from "@google/genai";
+// JSON Schema type names (schemas are converted for OpenRouter in lib/gemini.ts)
+const Type = {
+  OBJECT: "object",
+  ARRAY: "array",
+  STRING: "string",
+  NUMBER: "number",
+  BOOLEAN: "boolean",
+} as const;
 
 // Schema for Item generation
 export const itemSchema = {

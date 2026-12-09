@@ -17,15 +17,15 @@ ALWAYS read backend-error.log for debugging server errors.
 
 ### Environment Setup
 - Backend requires `.env` file with:
-  - `GEMINI_API_KEY` - Google Gemini API key (used for all AI generation)
-  - `OPENAI_API_KEY` - OpenAI API key (deprecated, migrated to Gemini)
+  - `OPENROUTER_API_KEY` - OpenRouter API key (used for all AI generation; optional `OPENROUTER_MODEL` override)
+  - `OPENAI_API_KEY` - OpenAI API key (deprecated, unused)
 
 ## Architecture Overview
 
 This is an AI-powered text-based dungeon crawler game with:
 - **Frontend**: React + TypeScript + Vite with Tailwind CSS
 - **Backend**: Express.js + TypeScript 
-- **AI Integration**: Google Gemini 2.5 Flash for all content generation
+- **AI Integration**: LLM via OpenRouter (see README "Model") for all content generation
 
 ### Key Design Patterns
 
@@ -48,7 +48,7 @@ This is an AI-powered text-based dungeon crawler game with:
 ### Core Data Flow
 
 1. Player submits natural language action
-2. `processAction()` in actions.ts sends to Gemini with ACTION_PROMPT
+2. `processAction()` in actions.ts sends to the LLM with ACTION_PROMPT
 3. LLM returns structured response with effects and messages
 4. `applyEffectsToGameState()` in state.ts processes state changes
 5. Updated state returned to client
@@ -58,12 +58,12 @@ This is an AI-powered text-based dungeon crawler game with:
 - `game-server/src/game/state.ts` - Game state management and effect application
 - `game-server/src/game/actions.ts` - Action processing pipeline
 - `game-server/src/game/generation/` - Content generation prompts
-- `game-server/src/lib/gemini.ts` - Gemini AI integration
+- `game-server/src/lib/gemini.ts` - LLM integration (OpenRouter chat completions; file name kept for imports)
 - `game-client/src/components/` - React UI components
 
 ### AI Integration Notes
 
-- All LLM calls now use Gemini 2.5 Flash via `generateContent()`
+- All LLM calls go through OpenRouter via `generateContent()` / `generateStructuredContent()` in lib/gemini.ts
 - Prompts must explicitly request JSON-only responses
 - Room generation happens lazily when players enter new areas
 - Enemy loot generates only upon death for efficiency

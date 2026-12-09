@@ -225,7 +225,7 @@ ${JSON.stringify(effects)}
 
 Respond ONLY with the updated game state as valid JSON.`;
     
-    let updatedGameState = await generateStructuredContent<GameState>(fullPrompt, gameStateSchema);
+    let updatedGameState = await generateStructuredContent<GameState>(fullPrompt, gameStateSchema, { strict: false });
 
     // add back all rooms
     updatedGameState.rooms = {

@@ -17,7 +17,7 @@
 
 ### optimizations
 
-- using gemini-2.5-flash (fast and cost-effective)
+- using an LLM via OpenRouter (see README "Model")
 - generating rooms lazily only when player enters a room
 - generates loot on enemies only when enemies killed
 
